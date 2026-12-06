@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Book Notes PDF</title>
+<style>
+body{font-family:Arial;margin:0;background:#f1f5f9;color:#222}
+header{background:#123b70;color:white;text-align:center;padding:25px}
+h1{margin:0}
+main{padding:20px;max-width:800px;margin:auto}
+input{width:95%;padding:13px;border:1px solid #aaa;border-radius:8px;font-size:16px}
+.card{background:white;padding:18px;margin:15px 0;border-radius:10px;box-shadow:0 2px 8px #ccc}
+a{background:#087b45;color:white;padding:10px 15px;text-decoration:none;border-radius:6px;display:inline-block}
+footer{text-align:center;background:#123b70;color:white;padding:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 My Book Notes PDF</h1>
+<p>सभी किताबें और नोट्स एक ही जगह</p>
+</header>
+<main>
+<h2>अपनी PDF खोजें</h2>
+<input id="search" placeholder="किताब या नोट्स खोजें..." oninput="findBooks()">
 
+<div id="books">
+<div class="card">
+<h3>📘 School Books</h3>
+<p>स्कूल की किताबें और पढ़ाई के नोट्स</p>
+</div>
+<div class="card">
+<h3>📝 Study Notes</h3>
+<p>सभी विषयों के पढ़ाई के नोट्स</p>
+</div>
+<div class="card">
+<h3>🎯 Competitive Exams</h3>
+<p>प्रतियोगी परीक्षाओं की तैयारी</p>
+</div>
+<div class="card">
+<h3>📚 Other Books</h3>
+<p>अन्य किताबें और PDF</p>
+</div>
+</div>
+<p id="empty" style="display:none">कोई किताब नहीं मिली।</p>
+</main>
+<footer>
+<p>My Book Notes PDF © 2026</p>
+</footer>
+<script>
+function findBooks(){
+let q=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+let count=0;
+cards.forEach(card=>{
+let show=card.innerText.toLowerCase().includes(q);
+card.style.display=show?"block":"none";
+if(show)count++;
+});
+document.getElementById("empty").style.display=count?"none":"block";
+}
+</script>
+</body>
+</html>

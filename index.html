@@ -218,7 +218,11 @@ const pdfURL="./"+encodeURIComponent(file.name);
 const open=document.createElement("a");
 open.textContent="📖 Open PDF";
 open.className="open";
-open.href=pdfURL;
+open.href =
+"https://docs.google.com/gview?embedded=1&url=" +
+encodeURIComponent(new URL(file.name, location.href).href);
+
+open.target="_blank";
 open.target="_blank";
 open.rel="noopener";
 

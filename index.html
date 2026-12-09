@@ -3,55 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Vikram Notebook All PDF</title>
 
 <style>
+*{
+box-sizing:border-box;
+}
+
 body{
-font-family:Arial;
+font-family:Arial,sans-serif;
 margin:0;
 background:#f1f5f9;
 color:#222;
 }
+
 header{
 background:#123b70;
 color:white;
 text-align:center;
-padding:25px;
+padding:25px 10px;
 }
-h1{margin:0}
-main{
-padding:20px;
-max-width:800px;
-margin:auto;
+
+header h1{
+margin:0;
+font-size:27px;
 }
-input{
+
+header p{
+margin-bottom:0;
+}
+
+.search{
 width:90%;
+max-width:500px;
 padding:13px;
-border:1px solid #aaa;
+margin:20px auto;
+display:block;
+border:1px solid #ccc;
 border-radius:8px;
 font-size:16px;
 }
+
+h2{
+text-align:center;
+color:#123b70;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:15px;
+}
+
 .card{
 background:white;
-padding:18px;
-margin:15px 0;
+padding:17px;
+margin:12px 0;
 border-radius:10px;
-box-shadow:0 2px 8px #ccc;
+box-shadow:0 2px 8px #0001;
 }
-a{
-background:#087b45;
+
+.card h3{
+font-size:17px;
+overflow-wrap:anywhere;
+}
+
+.buttons{
+display:flex;
+gap:10px;
+}
+
+.buttons a{
+text-decoration:none;
 color:white;
 padding:10px 15px;
-text-decoration:none;
 border-radius:6px;
-display:inline-block;
-margin:5px;
-}
-footer{
+background:#1769aa;
 text-align:center;
+flex:1;
+}
+
+.buttons a.download{
+background:#16834a;
+}
+
+#status{
+text-align:center;
+padding:15px;
+}
+
+footer{
 background:#123b70;
 color:white;
-padding:15px;
+text-align:center;
+padding:18px;
+margin-top:30px;
 }
 </style>
 </head>
@@ -59,65 +106,134 @@ padding:15px;
 <body>
 
 <header>
-<h1>📚 Vikram Notebook All PDF</h1>
-<p>सभी किताबें और नोट्स एक ही जगह</p>
+<h1>📚 Vikram Notebook</h1>
+<p>All Books PDF Download</p>
 </header>
 
-<main>
+<input
+type="text"
+id="search"
+class="search"
+placeholder="🔍 PDF Search करें..."
+>
 
-<h2>📖 अपनी PDF खोजें</h2>
+<div class="container">
 
-<input id="search" placeholder="PDF खोजें..." oninput="findBooks()">
+<h2>📖 All PDF Books</h2>
 
-<div id="books">
+<div id="status">PDF लोड हो रही हैं...</div>
 
-<div class="card">
-<h3>📘 Chemistry</h3>
-<p>152-CHEMISTRY_E.pdf</p>
-<a href="152-CHEMISTRY_E.pdf" target="_blank">PDF खोलें</a>
-<a href="152-CHEMISTRY_E.pdf" download>डाउनलोड करें</a>
-</div>
-
-<div class="card">
-<h3>📗 UP GK</h3>
-<p>725533756-UP-GK-OBJECTIVE-CH...</p>
-<a href="725533756-UP-GK-OBJECTIVE-CH....pdf" target="_blank">PDF खोलें</a>
-<a href="725533756-UP-GK-OBJECTIVE-CH....pdf" download>डाउनलोड करें</a>
-</div>
-
-<div class="card">
-<h3>📕 History</h3>
-<p>history.pdf</p>
-<a href="history.pdf" target="_blank">PDF खोलें</a>
-<a href="history.pdf" download>डाउनलोड करें</a>
-</div>
+<div id="pdfList"></div>
 
 </div>
-
-<p id="empty" style="display:none">
-कोई PDF नहीं मिली।
-</p>
-
-</main>
 
 <footer>
-<p>Vikram Notebook All PDF © 2026</p>
+<p>© 2026 Vikram Notebook All PDF</p>
+<p>Made with ❤️</p>
 </footer>
 
 <script>
-function findBooks(){
-let q=document.getElementById("search").value.toLowerCase();
-let cards=document.querySelectorAll(".card");
-let count=0;
 
-cards.forEach(card=>{
-let show=card.innerText.toLowerCase().includes(q);
-card.style.display=show?"block":"none";
-if(show)count++;
+const username = "vikram97gh-web";
+const repo = "vikram-notebook-all-pdf";
+
+let allPDF = [];
+
+async function loadPDF(){
+
+const status = document.getElementById("status");
+
+try{
+
+const response = await fetch(
+`https://api.github.com/repos/${username}/${repo}/contents/`
+);
+
+if(!response.ok){
+throw new Error("PDF लोड नहीं हुई");
+}
+
+const files = await response.json();
+
+allPDF = files.filter(file =>
+file.type === "file" &&
+file.name.toLowerCase().endsWith(".pdf")
+);
+
+showPDF(allPDF);
+
+if(allPDF.length === 0){
+status.innerText = "अभी कोई PDF नहीं मिली।";
+}else{
+status.innerText = "";
+}
+
+}catch(error){
+
+status.innerText =
+"PDF लोड नहीं हुई। इंटरनेट चेक करें।";
+
+}
+
+}
+
+function showPDF(files){
+
+const list = document.getElementById("pdfList");
+
+list.innerHTML = "";
+
+files.forEach(file => {
+
+const card = document.createElement("div");
+
+card.className = "card";
+
+const title = document.createElement("h3");
+title.textContent = "📘 " + file.name;
+
+const buttons = document.createElement("div");
+buttons.className = "buttons";
+
+const open = document.createElement("a");
+open.textContent = "Open PDF";
+open.href = file.download_url;
+open.target = "_blank";
+open.rel = "noopener";
+
+const download = document.createElement("a");
+download.textContent = "Download";
+download.href = file.download_url;
+download.download = file.name;
+download.className = "download";
+
+buttons.appendChild(open);
+buttons.appendChild(download);
+
+card.appendChild(title);
+card.appendChild(buttons);
+
+list.appendChild(card);
+
 });
 
-document.getElementById("empty").style.display=count?"none":"block";
 }
+
+document.getElementById("search")
+.addEventListener("input", function(){
+
+const value = this.value.toLowerCase();
+
+const filtered = allPDF.filter(file =>
+file.name.toLowerCase().includes(value)
+);
+
+showPDF(filtered);
+
+});
+
+loadPDF();
+
 </script>
 
 </body>

@@ -230,9 +230,36 @@ open.rel="noopener";
 const download=document.createElement("a");
 download.textContent="⬇ Download";
 download.className="download";
-download.href=pdfURL;
-download.download=file.name;
+download.href="#";
+download.removeAttribute("download");
 
+download.onclick = async function(e){
+  e.preventDefault();
+
+  try {
+    const response = await fetch(pdfURL);
+
+    if (!response.ok) {
+      throw new Error("PDF नहीं मिली");
+    }
+
+    const blob = await response.blob();
+    const blobURL = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = blobURL;
+    a.download = file.name;
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(() => URL.revokeObjectURL(blobURL), 60000);
+
+  } catch(error) {
+    alert("डाउनलोड नहीं हुआ। दोबारा कोशिश करें।");
+  }
+};
 buttons.appendChild(open);
 buttons.appendChild(download);
 

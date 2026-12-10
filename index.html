@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Vikram Notebook All PDF</title>
-
+.search-btn{
+position:fixed;
+right:12px;
+top:15px;
+z-index:999;
+background:#ffb703;
+color:#222;
+border:0;
+padding:12px 16px;
+border-radius:25px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
 <style>
 *{
 box-sizing:border-box;
@@ -18,7 +31,9 @@ font-family:Arial,sans-serif;
 background:#f1f5ff;
 color:#222;
 }
-
+<button class="search-btn" onclick="openSearch()">
+🔍 Search
+</button>
 header{
 background:linear-gradient(135deg,#082c57,#2878d0);
 color:white;
@@ -381,7 +396,12 @@ const repo="vikram-notebook-all-pdf";
 
 let allPDF=[];
 
-function showPage(id){
+function showPage(id){function openSearch(){
+  showPage('all');
+  setTimeout(()=>{
+    document.getElementById('search').focus();
+  },200);
+}
 
 document.querySelectorAll(".page").forEach(page=>{
 page.classList.remove("active");

@@ -9,114 +9,190 @@
 <style>
 *{
 box-sizing:border-box;
+margin:0;
+padding:0;
 }
 
 body{
 font-family:Arial,sans-serif;
-margin:0;
-background:#f1f5f9;
+background:#f1f5ff;
 color:#222;
 }
 
 header{
-background:#123b70;
+background:linear-gradient(135deg,#082c57,#2878d0);
 color:white;
 text-align:center;
-padding:25px 10px;
+padding:30px 10px;
 }
 
 header h1{
-margin:0;
-font-size:27px;
+font-size:28px;
 }
 
 header p{
-margin-bottom:0;
+margin-top:10px;
+font-size:15px;
 }
 
-.search{
-width:90%;
-max-width:600px;
-padding:14px;
-margin:22px auto;
-display:block;
-border:1px solid #ccc;
-border-radius:10px;
-font-size:17px;
+nav{
+background:#082c57;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+padding:10px;
+gap:5px;
 }
 
-h2{
-text-align:center;
-color:#123b70;
-margin:30px 0;
+nav button{
+background:transparent;
+color:white;
+border:none;
+padding:12px;
+font-size:15px;
+cursor:pointer;
+border-radius:7px;
 }
 
-.container{
-max-width:950px;
+nav button:hover{
+background:#2878d0;
+}
+
+.page{
+display:none;
+max-width:1000px;
 margin:auto;
-padding:15px;
+padding:20px 14px;
+}
+
+.page.active{
+display:block;
+}
+
+.hero{
+background:linear-gradient(135deg,#164b91,#4c9df0);
+color:white;
+text-align:center;
+padding:45px 15px;
+border-radius:16px;
+margin:15px 0 25px;
+}
+
+.hero h2{
+font-size:29px;
+margin-bottom:15px;
+color:white;
+}
+
+.hero p{
+line-height:1.7;
+}
+
+.btn{
+display:inline-block;
+padding:12px 18px;
+background:#1769c2;
+color:white;
+text-decoration:none;
+border:none;
+border-radius:7px;
+margin:5px;
+cursor:pointer;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:15px;
+margin:20px 0;
 }
 
 .card{
 background:white;
-padding:20px;
-margin:15px 0;
-border-radius:12px;
-box-shadow:0 2px 10px #0001;
+padding:22px 12px;
+border-radius:13px;
+text-align:center;
+box-shadow:0 3px 12px #0001;
 }
 
 .card h3{
-font-size:18px;
+color:#164b91;
+margin-bottom:10px;
+}
+
+.card p{
+color:#666;
+font-size:14px;
+}
+
+.title{
+text-align:center;
+color:#164b91;
+margin:25px 0;
+}
+
+.search{
+width:100%;
+padding:15px;
+font-size:16px;
+border:1px solid #ccc;
+border-radius:9px;
+margin:15px 0;
+}
+
+.pdf-card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:12px;
+box-shadow:0 3px 12px #0001;
+}
+
+.pdf-card h3{
 overflow-wrap:anywhere;
-margin-bottom:20px;
+margin-bottom:15px;
+font-size:17px;
 }
 
 .buttons{
 display:flex;
-gap:12px;
+gap:10px;
 }
 
 .buttons a{
-text-decoration:none;
-color:white;
-padding:13px 8px;
-border-radius:8px;
-text-align:center;
 flex:1;
-font-size:16px;
+text-align:center;
+padding:13px 5px;
+color:white;
+text-decoration:none;
+border-radius:7px;
+font-size:15px;
 }
 
 .open{
-background:#1769aa;
+background:#1769c2;
 }
 
 .download{
-background:#16834a;
-}
-
-.buttons a:active{
-opacity:.7;
-}
-
-#status{
-text-align:center;
-padding:20px;
+background:#138b50;
 }
 
 footer{
-background:#123b70;
+background:#082c57;
 color:white;
 text-align:center;
-padding:20px;
-margin-top:40px;
+padding:25px 10px;
+margin-top:30px;
+line-height:1.8;
 }
 
 @media(max-width:500px){
-.buttons{
-gap:8px;
+nav button{
+font-size:13px;
+padding:10px 8px;
 }
-.buttons a{
-font-size:14px;
+.buttons{
+gap:7px;
 }
 }
 </style>
@@ -126,8 +202,70 @@ font-size:14px;
 
 <header>
 <h1>📚 Vikram Notebook</h1>
-<p>All Books PDF Download</p>
+<p>All Books PDF | Study Material | Notes</p>
 </header>
+
+<nav>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('all')">📚 All PDF</button>
+<button onclick="showPage('subjects')">📖 Subjects</button>
+<button onclick="showPage('about')">ℹ️ About</button>
+<button onclick="showPage('contact')">📞 Contact</button>
+</nav>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+<h2>Welcome to Vikram Notebook</h2>
+
+<p>
+आपकी पढ़ाई के लिए सभी PDF और Notes
+एक ही जगह उपलब्ध हैं।
+</p>
+
+<br>
+
+<button class="btn" onclick="showPage('all')">
+View All PDF
+</button>
+
+</div>
+
+<h2 class="title">हमारी सुविधाएँ</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>📚 All PDF</h3>
+<p>सभी PDF एक जगह</p>
+</div>
+
+<div class="card">
+<h3>📖 Notes</h3>
+<p>पढ़ाई के नोट्स</p>
+</div>
+
+<div class="card">
+<h3>⬇️ Download</h3>
+<p>PDF डाउनलोड करें</p>
+</div>
+
+<div class="card">
+<h3>🔍 Search</h3>
+<p>PDF आसानी से खोजें</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ALL PDF PAGE -->
+
+<section id="all" class="page">
+
+<h2 class="title">📚 All PDF Books</h2>
 
 <input
 type="text"
@@ -136,19 +274,104 @@ class="search"
 placeholder="🔍 PDF Search करें..."
 >
 
-<div class="container">
-
-<h2>📖 All PDF Books</h2>
-
-<div id="status">PDF लोड हो रही हैं...</div>
+<p id="status" style="text-align:center;padding:12px;">
+PDF लोड हो रही हैं...
+</p>
 
 <div id="pdfList"></div>
 
+</section>
+
+<!-- SUBJECTS PAGE -->
+
+<section id="subjects" class="page">
+
+<h2 class="title">📖 All Subjects</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🧪 Chemistry</h3>
+<button class="btn" onclick="filterSubject('chemistry')">
+Open
+</button>
 </div>
 
+<div class="card">
+<h3>📜 History</h3>
+<button class="btn" onclick="filterSubject('history')">
+Open
+</button>
+</div>
+
+<div class="card">
+<h3>🌍 General Knowledge</h3>
+<button class="btn" onclick="filterSubject('gk')">
+Open
+</button>
+</div>
+
+<div class="card">
+<h3>📘 Other PDF</h3>
+<button class="btn" onclick="filterSubject('other')">
+Open
+</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section id="about" class="page">
+
+<h2 class="title">ℹ️ About Us</h2>
+
+<div class="card">
+
+<h3>Vikram Notebook All PDF</h3>
+
+<br>
+
+<p>
+Vikram Notebook एक स्टडी वेबसाइट है।
+यहाँ विद्यार्थियों के लिए PDF और Notes
+एक ही जगह उपलब्ध कराने का प्रयास किया जाता है।
+</p>
+
+</div>
+
+</section>
+
+<!-- CONTACT PAGE -->
+
+<section id="contact" class="page">
+
+<h2 class="title">📞 Contact Us</h2>
+
+<div class="card">
+
+<h3>Vikram Notebook</h3>
+
+<br>
+
+<p>Study Material Website</p>
+
+<p>हमारी वेबसाइट पर उपलब्ध PDF का उपयोग करें।</p>
+
+</div>
+
+</section>
+
 <footer>
-<p>© 2026 Vikram Notebook All PDF</p>
-<p>Made with ❤️</p>
+
+<h3>📚 Vikram Notebook All PDF</h3>
+
+<p>आपकी पढ़ाई, हमारी प्राथमिकता।</p>
+
+<p>© 2026 Vikram Notebook</p>
+
 </footer>
 
 <script>
@@ -157,6 +380,18 @@ const username="vikram97gh-web";
 const repo="vikram-notebook-all-pdf";
 
 let allPDF=[];
+
+function showPage(id){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+window.scrollTo(0,0);
+
+}
 
 async function loadPDF(){
 
@@ -169,7 +404,7 @@ const response=await fetch(
 );
 
 if(!response.ok){
-throw new Error("PDF लोड नहीं हुई");
+throw new Error("PDF नहीं मिली");
 }
 
 const files=await response.json();
@@ -179,12 +414,9 @@ file.type==="file" &&
 file.name.toLowerCase().endsWith(".pdf")
 );
 
-status.innerText=
-allPDF.length ?
-"कुल PDF: "+allPDF.length :
-"अभी कोई PDF नहीं मिली।";
+status.innerText="कुल PDF: "+allPDF.length;
 
-showPDF(allPDF);
+displayPDF(allPDF);
 
 }catch(error){
 
@@ -194,16 +426,28 @@ status.innerText="PDF लोड नहीं हुई। इंटरनेट 
 
 }
 
-function showPDF(files){
+function displayPDF(files){
 
 const list=document.getElementById("pdfList");
 
 list.innerHTML="";
 
+if(files.length===0){
+
+list.innerHTML="<p>कोई PDF नहीं मिली।</p>";
+
+return;
+
+}
+
 files.forEach(file=>{
 
+const url="./"+encodeURIComponent(file.name);
+
+const absoluteURL=new URL(url,location.href).href;
+
 const card=document.createElement("div");
-card.className="card";
+card.className="pdf-card";
 
 const title=document.createElement("h3");
 title.textContent="📘 "+file.name;
@@ -211,55 +455,25 @@ title.textContent="📘 "+file.name;
 const buttons=document.createElement("div");
 buttons.className="buttons";
 
-// GitHub Pages पर PDF का सीधा पता
-const pdfURL="./"+encodeURIComponent(file.name);
-
-// OPEN BUTTON
 const open=document.createElement("a");
+
 open.textContent="📖 Open PDF";
 open.className="open";
-open.href =
-"https://docs.google.com/gview?embedded=1&url=" +
-encodeURIComponent(new URL(file.name, location.href).href);
 
-open.target="_blank";
+open.href=
+"https://docs.google.com/gview?embedded=1&url="+
+encodeURIComponent(absoluteURL);
+
 open.target="_blank";
 open.rel="noopener";
 
-// DOWNLOAD BUTTON
 const download=document.createElement("a");
+
 download.textContent="⬇ Download";
 download.className="download";
-download.href="#";
-download.removeAttribute("download");
+download.href=url;
+download.download=file.name;
 
-download.onclick = async function(e){
-  e.preventDefault();
-
-  try {
-    const response = await fetch(pdfURL);
-
-    if (!response.ok) {
-      throw new Error("PDF नहीं मिली");
-    }
-
-    const blob = await response.blob();
-    const blobURL = URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-    a.href = blobURL;
-    a.download = file.name;
-
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(() => URL.revokeObjectURL(blobURL), 60000);
-
-  } catch(error) {
-    alert("डाउनलोड नहीं हुआ। दोबारा कोशिश करें।")
-  }
-};
 buttons.appendChild(open);
 buttons.appendChild(download);
 
@@ -272,6 +486,43 @@ list.appendChild(card);
 
 }
 
+function filterSubject(subject){
+
+showPage("all");
+
+let filtered=allPDF.filter(file=>{
+
+const name=file.name.toLowerCase();
+
+if(subject==="chemistry"){
+return name.includes("chemistry");
+}
+
+if(subject==="history"){
+return name.includes("history");
+}
+
+if(subject==="gk"){
+return name.includes("gk") ||
+name.includes("general");
+}
+
+return !name.includes("chemistry") &&
+!name.includes("history") &&
+!name.includes("gk") &&
+!name.includes("general");
+
+});
+
+document.getElementById("search").value="";
+
+document.getElementById("status").innerText=
+"इस विषय की PDF: "+filtered.length;
+
+displayPDF(filtered);
+
+}
+
 document.getElementById("search")
 .addEventListener("input",function(){
 
@@ -281,7 +532,10 @@ const filtered=allPDF.filter(file=>
 file.name.toLowerCase().includes(value)
 );
 
-showPDF(filtered);
+document.getElementById("status").innerText=
+"मिली हुई PDF: "+filtered.length;
+
+displayPDF(filtered);
 
 });
 

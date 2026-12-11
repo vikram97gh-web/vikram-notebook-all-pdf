@@ -5,49 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vikram Notebook All PDF</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f1f5ff;color:#222}
-header{background:linear-gradient(135deg,#082c57,#2878d0);color:white;text-align:center;padding:30px 10px}
+
+header{
+background:linear-gradient(135deg,#082c57,#2878d0);
+color:white;text-align:center;padding:30px 10px
+}
 header h1{font-size:28px}
 header p{margin-top:10px}
-nav{background:#082c57;display:flex;justify-content:center;flex-wrap:wrap;padding:10px;gap:5px}
-nav button{background:transparent;color:white;border:0;padding:12px;cursor:pointer}
+
+nav{
+background:#082c57;display:flex;justify-content:center;
+flex-wrap:wrap;padding:10px;gap:5px
+}
+nav button{
+background:transparent;color:white;border:0;
+padding:12px;cursor:pointer;font-size:14px
+}
+
 .page{display:none;max-width:1000px;margin:auto;padding:20px 14px}
 .page.active{display:block}
-.hero{background:linear-gradient(135deg,#164b91,#4c9df0);color:white;text-align:center;padding:40px 15px;border-radius:16px;margin:15px 0}
-.btn{padding:12px 18px;background:#1769c2;color:white;border:0;border-radius:7px;margin:5px;cursor:pointer}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;margin:20px 0}
-.card,.panel,.pdf-card,.calculator,.quiz-box{background:white;padding:20px;margin:15px 0;border-radius:13px;box-shadow:0 3px 12px #0001}
+
+.hero{
+background:linear-gradient(135deg,#164b91,#4c9df0);
+color:white;text-align:center;padding:40px 15px;
+border-radius:16px;margin:15px 0
+}
+
+.btn{
+padding:12px 18px;background:#1769c2;color:white;
+border:0;border-radius:7px;margin:5px;cursor:pointer
+}
+
+.cards{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:15px;margin:20px 0
+}
+
+.card,.panel,.pdf-card,.calculator,.quiz-box{
+background:white;padding:20px;margin:15px 0;
+border-radius:13px;box-shadow:0 3px 12px #0001
+}
+
 .card{text-align:center}
 .title{text-align:center;color:#164b91;margin:25px 0}
-.search{width:100%;padding:15px;border:1px solid #ccc;border-radius:9px;margin:15px 0}
+
+.search{
+width:100%;padding:15px;border:1px solid #ccc;
+border-radius:9px;margin:15px 0
+}
+
 .pdf-card h3{margin-bottom:15px;overflow-wrap:anywhere}
+
 .buttons{display:flex;gap:10px;flex-wrap:wrap}
-.buttons a,.delete-btn{flex:1;text-align:center;padding:13px;color:white;text-decoration:none;border:0;border-radius:7px;cursor:pointer}
+
+.buttons a,.delete-btn{
+flex:1;text-align:center;padding:13px;color:white;
+text-decoration:none;border:0;border-radius:7px;cursor:pointer
+}
+
 .open{background:#1769c2}
 .download{background:#138b50}
 .delete-btn{background:#c62828}
+
 .panel h3{color:#164b91;margin-bottom:12px}
-.panel label,.calculator label{display:block;margin-top:12px;font-weight:bold}
-.panel input,.panel select,.calculator input{width:100%;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:8px;font-size:16px}
-.panel button{padding:12px;background:#1769c2;color:white;border:0;border-radius:7px;margin:8px 5px 0 0}
+
+.panel label,.calculator label{
+display:block;margin-top:12px;font-weight:bold
+}
+
+.panel input,.panel select,.calculator input{
+width:100%;padding:12px;margin-top:6px;
+border:1px solid #bbb;border-radius:8px;font-size:16px
+}
+
+.panel button{
+padding:12px;background:#1769c2;color:white;
+border:0;border-radius:7px;margin:8px 5px 0 0
+}
+
 .danger{background:#c62828!important}
+
 .hint{font-size:13px;color:#666;margin-top:10px;line-height:1.6}
-#adminStatus{background:#edf3ff;padding:10px;border-radius:8px;margin-top:12px}
+
+#adminStatus{
+background:#edf3ff;padding:10px;border-radius:8px;margin-top:12px;
+overflow-wrap:anywhere
+}
+
 .quiz-box{max-width:650px;margin:20px auto}
-.quiz-option{display:block;width:100%;text-align:left;padding:14px;margin:9px 0;border:1px solid #ccd5e3;border-radius:8px;background:#f8faff;cursor:pointer}
+
+.quiz-option{
+display:block;width:100%;text-align:left;padding:14px;
+margin:9px 0;border:1px solid #ccd5e3;
+border-radius:8px;background:#f8faff;cursor:pointer
+}
+
 .quiz-option:disabled{opacity:1}
 .quiz-option.correct{background:#d9f5e3}
 .quiz-option.wrong{background:#ffe1e1}
+
 .calculator{max-width:500px;margin:20px auto}
-.calculate-btn,.reset-btn{width:100%;padding:14px;margin-top:15px;color:white;border:0;border-radius:8px;font-size:17px}
+
+.calculate-btn,.reset-btn{
+width:100%;padding:14px;margin-top:15px;color:white;
+border:0;border-radius:8px;font-size:17px
+}
+
 .calculate-btn{background:#138b50}
 .reset-btn{background:#1769c2}
-#result{margin-top:20px;padding:15px;background:#e7f5ed;color:#126b3c;border-radius:8px;text-align:center;font-size:22px;font-weight:bold}
-footer{background:#082c57;color:white;text-align:center;padding:25px;margin-top:30px;line-height:1.8}
+
+#result{
+margin-top:20px;padding:15px;background:#e7f5ed;
+color:#126b3c;border-radius:8px;text-align:center;
+font-size:22px;font-weight:bold
+}
+
+footer{
+background:#082c57;color:white;text-align:center;
+padding:25px;margin-top:30px;line-height:1.8
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -67,14 +150,18 @@ footer{background:#082c57;color:white;text-align:center;padding:25px;margin-top:
 </nav>
 
 <section id="home" class="page active">
+
 <div class="hero">
 <h2>Welcome to Vikram Notebook</h2>
-<p>आपकी पढ़ाई के लिए सभी PDF और Notes एक ही जगह उपलब्ध हैं।</p><br>
+<p>आपकी पढ़ाई के लिए सभी PDF और Notes एक ही जगह।</p><br>
+
 <button class="btn" onclick="showPage('all')">View All PDF</button>
 <button class="btn" onclick="showPage('calculator')">Percentage निकालें</button>
 <button class="btn" onclick="showPage('quiz')">GK Quiz खेलें</button>
 </div>
+
 <h2 class="title">हमारी सुविधाएँ</h2>
+
 <div class="cards">
 <div class="card"><h3>📚 All PDF</h3><p>सभी PDF एक जगह</p></div>
 <div class="card"><h3>📖 Notes</h3><p>पढ़ाई के नोट्स</p></div>
@@ -92,16 +179,25 @@ footer{background:#082c57;color:white;text-align:center;padding:25px;margin-top:
 
 <section id="subjects" class="page">
 <h2 class="title">📖 All Subjects</h2>
+
 <div class="cards">
-<div class="card"><h3>🧪 Chemistry</h3><button class="btn" onclick="filterSubject('chemistry')">Open</button></div>
-<div class="card"><h3>📜 History</h3><button class="btn" onclick="filterSubject('history')">Open</button></div>
-<div class="card"><h3>🌍 GK</h3><button class="btn" onclick="filterSubject('gk')">Open</button></div>
-<div class="card"><h3>📘 Other PDF</h3><button class="btn" onclick="filterSubject('other')">Open</button></div>
+<div class="card"><h3>🧪 Chemistry</h3>
+<button class="btn" onclick="filterSubject('chemistry')">Open</button></div>
+
+<div class="card"><h3>📜 History</h3>
+<button class="btn" onclick="filterSubject('history')">Open</button></div>
+
+<div class="card"><h3>🌍 GK</h3>
+<button class="btn" onclick="filterSubject('gk')">Open</button></div>
+
+<div class="card"><h3>📘 Other PDF</h3>
+<button class="btn" onclick="filterSubject('other')">Open</button></div>
 </div>
 </section>
 
 <section id="quiz" class="page">
 <h2 class="title">🎯 सामान्य ज्ञान Quiz</h2>
+
 <div class="quiz-box">
 <p id="quizProgress">Quiz शुरू करने के लिए बटन दबाएँ।</p>
 <h3 id="quizQuestion">क्या आप GK Quiz खेलने के लिए तैयार हैं?</h3>
@@ -114,22 +210,29 @@ footer{background:#082c57;color:white;text-align:center;padding:25px;margin-top:
 
 <section id="admin" class="page">
 <h2 class="title">🔐 Admin Panel</h2>
+
 <div class="panel">
 <h3>Admin Login</h3>
+
 <label>ईमेल</label>
 <input id="adminEmail" type="email" placeholder="अपना ईमेल">
+
 <label>पासवर्ड</label>
 <input id="adminPassword" type="password" placeholder="पासवर्ड">
-<button onclick="adminSignUp()">Admin अकाउंट बनाएँ</button>
+
 <button onclick="adminLogin()">लॉगिन</button>
 <button onclick="adminLogout()" class="danger">लॉगआउट</button>
+
 <p id="adminStatus">Admin Login करें।</p>
 </div>
 
 <div class="panel" id="uploadPanel" style="display:none">
+
 <h3>📤 नई PDF अपलोड करें</h3>
+
 <label>PDF का नाम</label>
 <input id="pdfTitle" type="text" placeholder="PDF का नाम">
+
 <label>विषय</label>
 <select id="pdfCategory">
 <option>Other</option>
@@ -139,9 +242,12 @@ footer{background:#082c57;color:white;text-align:center;padding:25px;margin-top:
 <option>Notes</option>
 <option>School Books</option>
 </select>
+
 <label>PDF फाइल</label>
 <input id="pdfFile" type="file" accept=".pdf,application/pdf">
-<button onclick="function()">PDF अपलोड करें</button>
+
+<button onclick="uploadPDF()">PDF अपलोड करें</button>
+
 <p class="hint">अधिकतम 20 MB की PDF अपलोड करें।</p>
 </div>
 </section>
@@ -164,14 +270,19 @@ footer{background:#082c57;color:white;text-align:center;padding:25px;margin-top:
 
 <section id="calculator" class="page">
 <h2 class="title">🧮 Percentage Calculator</h2>
+
 <div class="calculator">
 <h3 style="text-align:center;color:#164b91">📊 अपना प्रतिशत निकालें</h3>
+
 <label>प्राप्त अंक</label>
 <input type="number" id="obtained" placeholder="जैसे 450" min="0">
+
 <label>कुल अंक</label>
 <input type="number" id="total" placeholder="जैसे 500" min="0">
+
 <button class="calculate-btn" onclick="calculatePercentage()">प्रतिशत निकालें</button>
 <button class="reset-btn" onclick="resetCalculator()">दोबारा भरें</button>
+
 <div id="result">आपका प्रतिशत यहाँ आएगा</div>
 </div>
 </section>
@@ -179,46 +290,72 @@ footer{background:#082c57;color:white;text-align:center;padding:25px;margin-top:
 <footer>
 <h3>📚 Vikram Notebook All PDF</h3>
 <p>आपकी पढ़ाई, हमारी प्राथमिकता।</p>
+<p>Made by Vikram</p>
 <p>© 2026 Vikram Notebook</p>
 </footer>
 
 <script>
-const username="vikram97gh-web";
-const repo="vikram-notebook-all-pdf";
+
+// SUPABASE SETTINGS
 
 const SUPABASE_URL="https://mvliptntlecavljzjjqm.supabase.co";
 const SUPABASE_KEY="sb_publishable_MbbIfjUxzsJw-pHFJDS4og_UK8eSeGR";
 const BUCKET="pdf-files";
+
+const username="vikram97gh-web";
+const repo="vikram-notebook-all-pdf";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let allPDF=[];
 let adminSession=null;
+let currentFilter="";
+
+// PAGE CHANGE
 
 function showPage(id){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 document.getElementById(id).classList.add("active");
 window.scrollTo(0,0);
+
 if(id==="all")loadPDF();
 }
 
+// GITHUB PDF
+
 async function githubPDFs(){
+
 const r=await fetch(`https://api.github.com/repos/${username}/${repo}/contents/`);
+
 if(!r.ok)throw new Error("GitHub PDF list नहीं मिली");
+
 const files=await r.json();
-return files.filter(f=>f.type==="file"&&f.name.toLowerCase().endsWith(".pdf")).map(f=>({
+
+return files
+.filter(f=>f.type==="file" && f.name.toLowerCase().endsWith(".pdf"))
+.map(f=>({
 name:f.name,
 title:f.name.replace(/\.pdf$/i,""),
-category:"GitHub",
+category:"Other",
 url:"./"+encodeURIComponent(f.name),
 source:"github"
 }));
 }
 
+// SUPABASE PDF
+
 async function supabasePDFs(){
+
 const {data,error}=await db.storage.from(BUCKET).list("",{limit:100});
+
 if(error)throw error;
-return (data||[]).filter(f=>f.name&&f.name.toLowerCase().endsWith(".pdf")).map(f=>{
+
+return (data||[])
+.filter(f=>f.name && f.name.toLowerCase().endsWith(".pdf"))
+.map(f=>{
+
 const parts=f.name.split("__");
+
 return {
 name:f.name,
 title:parts.length>=3?parts.slice(2).join("__").replace(/\.pdf$/i,""):f.name,
@@ -226,167 +363,258 @@ category:parts.length>=3?parts[1]:"Other",
 url:db.storage.from(BUCKET).getPublicUrl(f.name).data.publicUrl,
 source:"supabase"
 };
+
 });
 }
 
+// LOAD PDF
+
 async function loadPDF(){
-document.getElementById("status").innerText="PDF लोड हो रही हैं...";
+
+const status=document.getElementById("status");
+status.innerText="PDF लोड हो रही हैं...";
+
 const results=await Promise.allSettled([githubPDFs(),supabasePDFs()]);
+
 const gh=results[0].status==="fulfilled"?results[0].value:[];
 const sb=results[1].status==="fulfilled"?results[1].value:[];
+
 allPDF=[...sb,...gh];
-document.getElementById("status").innerText="कुल PDF: "+allPDF.length;
-displayPDF(allPDF);
+
+if(results[1].status==="rejected"){
+status.innerText="Supabase समस्या: "+results[1].reason.message;
+}else{
+status.innerText="कुल PDF: "+allPDF.length;
 }
 
+applyPDFFilter();
+}
+
+// DISPLAY PDF
+
 function displayPDF(files){
+
 const list=document.getElementById("pdfList");
 list.innerHTML="";
-if(!files.length){list.innerHTML="<p>कोई PDF नहीं मिली।</p>";return;}
+
+if(!files.length){
+list.innerHTML="<p>कोई PDF नहीं मिली।</p>";
+return;
+}
+
 files.forEach(file=>{
+
 const card=document.createElement("div");
 card.className="pdf-card";
+
 const title=document.createElement("h3");
 title.textContent="📘 "+file.title;
+
 const buttons=document.createElement("div");
 buttons.className="buttons";
+
 const open=document.createElement("a");
 open.textContent="📖 Open PDF";
 open.className="open";
 open.href=file.url;
 open.target="_blank";
+open.rel="noopener";
+
 const download=document.createElement("a");
 download.textContent="⬇ Download";
 download.className="download";
 download.href=file.url;
-download.download=file.name;
+download.target="_blank";
+download.rel="noopener";
+
 buttons.append(open,download);
-if(file.source==="supabase"&&adminSession){
+
+if(file.source==="supabase" && adminSession){
+
 const del=document.createElement("button");
 del.textContent="🗑 Delete";
 del.className="delete-btn";
 del.onclick=()=>deletePDF(file.name);
+
 buttons.append(del);
 }
+
 card.append(title,buttons);
 list.append(card);
+
 });
+}
+
+// FILTER
+
+function applyPDFFilter(){
+
+const search=document.getElementById("search").value.toLowerCase();
+
+const filtered=allPDF.filter(f=>{
+
+const text=(f.title+" "+f.category).toLowerCase();
+
+const matchesSearch=text.includes(search);
+
+if(!currentFilter)return matchesSearch;
+
+let matchesSubject=false;
+
+if(currentFilter==="chemistry")matchesSubject=text.includes("chemistry");
+else if(currentFilter==="history")matchesSubject=text.includes("history");
+else if(currentFilter==="gk")matchesSubject=text.includes("gk")||text.includes("general");
+else matchesSubject=!text.includes("chemistry")&&!text.includes("history")&&!text.includes("gk")&&!text.includes("general");
+
+return matchesSearch && matchesSubject;
+
+});
+
+document.getElementById("status").innerText="मिली हुई PDF: "+filtered.length;
+
+displayPDF(filtered);
 }
 
 function filterSubject(subject){
-showPage("all");
-const applyFilter=()=>{
-const filtered=allPDF.filter(file=>{
-const n=(file.title+" "+file.category).toLowerCase();
-if(subject==="chemistry")return n.includes("chemistry");
-if(subject==="history")return n.includes("history");
-if(subject==="gk")return n.includes("gk")||n.includes("general");
-return !n.includes("chemistry")&&!n.includes("history")&&!n.includes("gk")&&!n.includes("general");
-});
+currentFilter=subject;
 document.getElementById("search").value="";
-document.getElementById("status").innerText="इस विषय की PDF: "+filtered.length;
-displayPDF(filtered);
-};
-setTimeout(applyFilter,1000);
+showPage("all");
+loadPDF();
 }
 
-document.getElementById("search").addEventListener("input",function(){
-const value=this.value.toLowerCase();
-const filtered=allPDF.filter(f=>(f.title+" "+f.category).toLowerCase().includes(value));
-document.getElementById("status").innerText="मिली हुई PDF: "+filtered.length;
-displayPDF(filtered);
-});
+document.getElementById("search").addEventListener("input",applyPDFFilter);
+
+// ADMIN
 
 function setAdminStatus(t){
 document.getElementById("adminStatus").innerText=t;
 }
 
 async function refreshAdmin(){
-const {data:{session}}=await db.auth.getSession();
-adminSession=session;
-document.getElementById("uploadPanel").style.display=session?"block":"none";
-setAdminStatus(session?"Admin Login है: "+session.user.email:"Admin Login करें।");
-if(document.getElementById("all").classList.contains("active"))displayPDF(allPDF);
-}
 
-async function adminSignUp(){
-const email=document.getElementById("adminEmail").value.trim();
-const password=document.getElementById("adminPassword").value;
-if(!email||password.length<8){
-setAdminStatus("ईमेल और कम से कम 8 अक्षर का पासवर्ड भरें।");
+const {data,error}=await db.auth.getSession();
+
+if(error){
+setAdminStatus(error.message);
 return;
 }
-const {error}=await db.auth.signUp({email,password});
-setAdminStatus(error?"Signup error: "+error.message:"अकाउंट बनाने की request भेज दी गई।");
+
+adminSession=data.session;
+
+document.getElementById("uploadPanel").style.display=adminSession?"block":"none";
+
+setAdminStatus(adminSession?"Admin Login है: "+adminSession.user.email:"Admin Login करें।");
+
+if(document.getElementById("all").classList.contains("active")){
+displayPDF(allPDF);
+}
 }
 
 async function adminLogin(){
+
 const email=document.getElementById("adminEmail").value.trim();
 const password=document.getElementById("adminPassword").value;
+
+if(!email||!password){
+setAdminStatus("ईमेल और पासवर्ड भरें।");
+return;
+}
+
+setAdminStatus("Login हो रहा है...");
+
 const {error}=await db.auth.signInWithPassword({email,password});
-if(error){setAdminStatus("Login error: "+error.message);return;}
+
+if(error){
+setAdminStatus("Login error: "+error.message);
+return;
+}
+
 await refreshAdmin();
 setAdminStatus("Admin Login सफल!");
 }
 
 async function adminLogout(){
+
 await db.auth.signOut();
 await refreshAdmin();
 setAdminStatus("Logout हो गया।");
+
 }
-async function uploadPDF() {
-  if (!adminSession) {
-    setAdminStatus("पहले Admin Login करें।");
-    return;
-  }
 
-  const title = document.getElementById("pdfTitle").value.trim();
-  const file = document.getElementById("pdfFile").files[0];
-  const category = document.getElementById("pdfCategory").value;
+// UPLOAD PDF
 
-  if (!title || !file) {
-    setAdminStatus("PDF का नाम और फाइल चुनें।");
-    return;
-  }
+async function uploadPDF(){
 
-  if (!file.name.toLowerCase().endsWith(".pdf")) {
-    setAdminStatus("केवल PDF फाइल अपलोड करें।");
-    return;
-  }
-
-  if (file.size > 20 * 1024 * 1024) {
-    setAdminStatus("PDF 20 MB से छोटी होनी चाहिए।");
-    return;
-  }
-
-  const clean = title.replace(/[^a-zA-Z0-9._-]+/g, "-").slice(0, 70);
-  const filename = Date.now() + "_" + category + "_" + clean + ".pdf";
-
-  setAdminStatus("PDF अपलोड हो रही है...");
-
-  const { error } = await db.storage
-    .from(BUCKET)
-    .upload(filename, file, {
-      contentType: "application/pdf",
-      upsert: false
-    });
-
-  if (error) {
-    setAdminStatus("Upload error: " + error.message);
-    return;
-  }
-
-  setAdminStatus("PDF सफलतापूर्वक अपलोड हो गई।");
-  await loadPDF();
+if(!adminSession){
+setAdminStatus("पहले Admin Login करें।");
+return;
 }
+
+const title=document.getElementById("pdfTitle").value.trim();
+const file=document.getElementById("pdfFile").files[0];
+const category=document.getElementById("pdfCategory").value;
+
+if(!title||!file){
+setAdminStatus("PDF का नाम और फाइल चुनें।");
+return;
+}
+
+if(!file.name.toLowerCase().endsWith(".pdf") || file.type!=="application/pdf"){
+setAdminStatus("केवल PDF फाइल अपलोड करें।");
+return;
+}
+
+if(file.size>20*1024*1024){
+setAdminStatus("PDF 20 MB से छोटी होनी चाहिए।");
+return;
+}
+
+const clean=title.replace(/[^a-zA-Z0-9._-]+/g,"-").slice(0,70);
+
+const filename=Date.now()+"__"+category+"__"+clean+".pdf";
+
+setAdminStatus("PDF अपलोड हो रही है...");
+
+const {error}=await db.storage.from(BUCKET).upload(filename,file,{
+contentType:"application/pdf",
+upsert:false
+});
+
+if(error){
+setAdminStatus("Upload error: "+error.message);
+return;
+}
+
+setAdminStatus("PDF सफलतापूर्वक अपलोड हो गई!");
+
+document.getElementById("pdfTitle").value="";
+document.getElementById("pdfFile").value="";
+
+await loadPDF();
+
+}
+
+// DELETE PDF
+
 async function deletePDF(name){
+
 if(!adminSession)return;
+
 if(!confirm("क्या आप यह PDF डिलीट करना चाहते हैं?"))return;
+
 const {error}=await db.storage.from(BUCKET).remove([name]);
-if(error){setAdminStatus(error.message);return;}
+
+if(error){
+setAdminStatus("Delete error: "+error.message);
+return;
+}
+
 setAdminStatus("PDF डिलीट हो गई।");
 await loadPDF();
+
 }
+
+// GK QUIZ
 
 let quizQuestions=[
 {q:"भारत की राजधानी कौन-सी है?",o:["मुंबई","नई दिल्ली","जयपुर","लखनऊ"],a:1},
@@ -410,79 +638,130 @@ showQuestion();
 }
 
 function showQuestion(){
+
 quizAnswered=false;
+
 const q=quizQuestions[quizIndex];
-document.getElementById("quizProgress").innerText=`सवाल ${quizIndex+1} / ${quizQuestions.length} | स्कोर: ${quizScore}`;
+
+document.getElementById("quizProgress").innerText=
+`सवाल ${quizIndex+1} / ${quizQuestions.length} | स्कोर: ${quizScore}`;
+
 document.getElementById("quizQuestion").innerText=q.q;
+
 const box=document.getElementById("quizOptions");
 box.innerHTML="";
+
 q.o.forEach((option,i)=>{
+
 const b=document.createElement("button");
 b.className="quiz-option";
 b.innerText=(i+1)+". "+option;
 b.onclick=()=>answerQuestion(i);
 box.append(b);
+
 });
+
 document.getElementById("quizFeedback").innerText="";
 document.getElementById("quizNext").style.display="none";
 document.getElementById("quizStart").style.display="none";
+
 }
 
 function answerQuestion(choice){
+
 if(quizAnswered)return;
+
 quizAnswered=true;
+
 const q=quizQuestions[quizIndex];
 const buttons=document.querySelectorAll(".quiz-option");
+
 buttons.forEach((b,i)=>{
 b.disabled=true;
 if(i===q.a)b.classList.add("correct");
 else if(i===choice)b.classList.add("wrong");
 });
+
 if(choice===q.a){
 quizScore++;
 document.getElementById("quizFeedback").innerText="✅ सही जवाब!";
 }else{
 document.getElementById("quizFeedback").innerText="❌ सही जवाब: "+q.o[q.a];
 }
+
 document.getElementById("quizNext").style.display="inline-block";
-document.getElementById("quizNext").innerText=quizIndex===quizQuestions.length-1?"रिजल्ट देखें":"अगला सवाल ➜";
+document.getElementById("quizNext").innerText=
+quizIndex===quizQuestions.length-1?"रिजल्ट देखें":"अगला सवाल ➜";
+
 }
 
 function nextQuestion(){
+
 if(!quizAnswered)return;
+
 quizIndex++;
-if(quizIndex<quizQuestions.length){showQuestion();return;}
+
+if(quizIndex<quizQuestions.length){
+showQuestion();
+return;
+}
+
 document.getElementById("quizProgress").innerText="Quiz पूरा हुआ!";
-document.getElementById("quizQuestion").innerText=`आपका स्कोर ${quizQuestions.length} में से ${quizScore} है।`;
+
+document.getElementById("quizQuestion").innerText=
+`आपका स्कोर ${quizQuestions.length} में से ${quizScore} है।`;
+
 document.getElementById("quizOptions").innerHTML="";
 document.getElementById("quizFeedback").innerText="अभ्यास जारी रखें।";
 document.getElementById("quizNext").style.display="none";
 document.getElementById("quizStart").style.display="inline-block";
 document.getElementById("quizStart").innerText="दोबारा Quiz खेलें";
+
 }
 
+// PERCENTAGE CALCULATOR
+
 function calculatePercentage(){
+
 const ov=document.getElementById("obtained").value;
 const tv=document.getElementById("total").value;
+
 const obtained=Number(ov);
 const total=Number(tv);
+
 const result=document.getElementById("result");
-if(ov===""||tv===""){result.innerText="कृपया दोनों अंक भरें।";return;}
-if(total<=0||obtained<0||obtained>total){
-result.innerText="कृपया सही अंक भरें।";return;
+
+if(ov===""||tv===""){
+result.innerText="कृपया दोनों अंक भरें।";
+return;
 }
+
+if(total<=0||obtained<0||obtained>total){
+result.innerText="कृपया सही अंक भरें।";
+return;
+}
+
 result.innerText="आपका प्रतिशत: "+((obtained/total)*100).toFixed(2)+"%";
+
 }
 
 function resetCalculator(){
+
 document.getElementById("obtained").value="";
 document.getElementById("total").value="";
 document.getElementById("result").innerText="आपका प्रतिशत यहाँ आएगा";
+
 }
 
-db.auth.onAuthStateChange(()=>refreshAdmin());
+// INITIALIZE
+
+db.auth.onAuthStateChange(()=>{
+refreshAdmin();
+});
+
 refreshAdmin();
 loadPDF();
+
 </script>
 </body>
 </html>

@@ -334,24 +334,51 @@ await db.auth.signOut();
 await refreshAdmin();
 setAdminStatus("Logout हो गया।");
 }
+async function uploadPDF() {
+  if (!adminSession) {
+    setAdminStatus("पहले Admin Login करें।");
+    return;
+  }
 
-async function uploadPDF(){
-if(!adminSession){setAdminStatus("पहले Admin Login करें।");return;}
-const title=document.getElementById("pdfTitle").value.trim();
-const file=document.getElementById("pdfFile").files[0];
-const category=document.getElementById("pdfCategory").value;
-if(!title||!file){setAdminStatus("PDF का नाम और फाइल चुनें।");return;}
-if(!file.name.toLowerCase().endsWith(".pdf")){setAdminStatus("केवल PDF फाइल अपलोड करें।");return;}
-if(file.size>20*1024*1024){setAdminStatus("PDF 20 MB से छोटी होनी चाहिए।");return;}
-const clean=title.replace(/[^a-zA-Z0-9._-]+/g,"-").slice(0,70);
-const filename=Date.now()+"__"+category+"__"+clean+".pdf";
-setAdminStatus("PDF अपलोड हो रही है...");
-const {error}=await db.storage.from(BUCKET).upload(filename,file,{contentType:"application/pdf"});
-if(error){setAdminStatus("Upload error: "+error.message);return;}
-setAdminStatus("PDF सफलतापूर्वक अपलोड हो गई।");
-await loadPDF();
+  const title = document.getElementById("pdfTitle").value.trim();
+  const file = document.getElementById("pdfFile").files[0];
+  const category = document.getElementById("pdfCategory").value;
+
+  if (!title || !file) {
+    setAdminStatus("PDF का नाम और फाइल चुनें।");
+    return;
+  }
+
+  if (!file.name.toLowerCase().endsWith(".pdf")) {
+    setAdminStatus("केवल PDF फाइल अपलोड करें।");
+    return;
+  }
+
+  if (file.size > 20 * 1024 * 1024) {
+    setAdminStatus("PDF 20 MB से छोटी होनी चाहिए।");
+    return;
+  }
+
+  const clean = title.replace(/[^a-zA-Z0-9._-]+/g, "-").slice(0, 70);
+  const filename = Date.now() + "_" + category + "_" + clean + ".pdf";
+
+  setAdminStatus("PDF अपलोड हो रही है...");
+
+  const { error } = await db.storage
+    .from(BUCKET)
+    .upload(filename, file, {
+      contentType: "application/pdf",
+      upsert: false
+    });
+
+  if (error) {
+    setAdminStatus("Upload error: " + error.message);
+    return;
+  }
+
+  setAdminStatus("PDF सफलतापूर्वक अपलोड हो गई।");
+  await loadPDF();
 }
-
 async function deletePDF(name){
 if(!adminSession)return;
 if(!confirm("क्या आप यह PDF डिलीट करना चाहते हैं?"))return;

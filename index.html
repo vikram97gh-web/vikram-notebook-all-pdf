@@ -409,7 +409,35 @@ font-size:13px;
 </head>
 
 <body>
+<!-- Visitor Counter -->
+<div style="
+  background:linear-gradient(135deg,#082c57,#2878d0);
+  color:white;
+  text-align:center;
+  padding:18px;
+  margin:25px 12px;
+  border-radius:12px;
+  font-family:Arial,sans-serif;
+">
+  <h3>👥 Website Visitors</h3>
+  <p style="font-size:25px;font-weight:bold;margin-top:10px;"
+     id="visitorCount">0</p>
+  <p>आप हमारी वेबसाइट पर आए, धन्यवाद!</p>
+</div>
 
+<script>
+(function(){
+  let count = Number(localStorage.getItem("vikramVisitors") || 0);
+
+  if (!sessionStorage.getItem("vikramVisited")) {
+    count++;
+    localStorage.setItem("vikramVisitors", count);
+    sessionStorage.setItem("vikramVisited", "yes");
+  }
+
+  document.getElementById("visitorCount").textContent = count;
+})();
+</script>
 <button class="search-btn" onclick="openSearch()">🔍 Search</button>
 
 <header>

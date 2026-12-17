@@ -13,17 +13,20 @@
 <link rel="canonical" href="https://vikram97gh-web.github.io/vikram-notebook-all-pdf/">
 <link rel="sitemap" type="application/xml" href="https://vikram97gh-web.github.io/vikram-notebook-all-pdf/sitemap.xml">
 <!-- GOOGLE VERIFICATION META TAG -->
-<!-- यहाँ अपना पुराना Google verification meta tag रखें -->
+<!-- अपना पुराना Google verification meta tag यहाँ रखें -->
 <!-- SOCIAL SEO -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vikram Study Hub">
 <meta property="og:site_name" content="Vikram Study Hub">
 <meta property="og:description" content="सभी विषयों के PDF Notes और Study Material एक ही जगह।">
 <meta property="og:url" content="https://vikram97gh-web.github.io/vikram-notebook-all-pdf/">
+
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Vikram Study Hub">
 <meta name="twitter:description" content="All Subject Notes and PDF Study Material">
+
 <!-- GOOGLE STRUCTURED DATA -->
+
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
@@ -35,30 +38,38 @@
  "description":"Students ke liye subject wise PDF notes, GK quiz and study material."
 }
 </script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+
 *{
 box-sizing:border-box;
 margin:0;
 padding:0;
 }
+
 body{
 font-family:Arial,sans-serif;
 background:#f1f5ff;
 color:#222;
 }
+
 header{
 background:linear-gradient(135deg,#082c57,#2878d0);
 color:white;
 text-align:center;
 padding:32px 10px;
 }
+
 header h1{
 font-size:29px;
 }
+
 header p{
 margin-top:10px;
 }
+
 .search-btn{
 position:fixed;
 right:12px;
@@ -359,6 +370,21 @@ margin-top:30px;
 line-height:1.8;
 }
 
+.contact-email{
+display:inline-block;
+padding:13px 18px;
+background:#1769c2;
+color:white;
+text-decoration:none;
+border-radius:8px;
+margin-top:15px;
+font-weight:bold;
+}
+
+.contact-email:hover{
+background:#082c57;
+}
+
 @media(max-width:500px){
 
 nav button{
@@ -382,36 +408,53 @@ font-size:13px;
 </head>
 
 <body>
-<!-- Visitor Counter -->
+
+<!-- VISITOR COUNTER -->
+
 <div style="
-  background:linear-gradient(135deg,#082c57,#2878d0);
-  color:white;
-  text-align:center;
-  padding:18px;
-  margin:25px 12px;
-  border-radius:12px;
-  font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#082c57,#2878d0);
+color:white;
+text-align:center;
+padding:18px;
+margin:25px 12px;
+border-radius:12px;
+font-family:Arial,sans-serif;
 ">
-  <h3>👥 Website Visitors</h3>
-  <p style="font-size:25px;font-weight:bold;margin-top:10px;"
-     id="visitorCount">0</p>
-  <p>आप हमारी वेबसाइट पर आए, धन्यवाद!</p>
+
+<h3>👥 Website Visitors</h3>
+
+<p style="font-size:25px;font-weight:bold;margin-top:10px;"
+id="visitorCount">0</p>
+
+<p>आप हमारी वेबसाइट पर आए, धन्यवाद!</p>
+
 </div>
 
 <script>
+
 (function(){
-  let count = Number(localStorage.getItem("vikramVisitors") || 0);
 
-  if (!sessionStorage.getItem("vikramVisited")) {
-    count++;
-    localStorage.setItem("vikramVisitors", count);
-    sessionStorage.setItem("vikramVisited", "yes");
-  }
+let count=Number(localStorage.getItem("vikramVisitors")||0);
 
-  document.getElementById("visitorCount").textContent = count;
+if(!sessionStorage.getItem("vikramVisited")){
+
+count++;
+
+localStorage.setItem("vikramVisitors",count);
+
+sessionStorage.setItem("vikramVisited","yes");
+
+}
+
+document.getElementById("visitorCount").textContent=count;
+
 })();
+
 </script>
-<button class="search-btn" onclick="openSearch()">🔍 Search</button>
+
+<button class="search-btn" onclick="openSearch()">
+🔍 Search
+</button>
 
 <header>
 
@@ -497,6 +540,11 @@ GK Quiz खेलें
 <div class="card" onclick="showPage('calculator')">
 <h3>🧮 Calculator</h3>
 <p>प्रतिशत निकालें</p>
+</div>
+
+<div class="card" onclick="showPage('contact')">
+<h3>📩 Contact</h3>
+<p>हमसे ईमेल द्वारा संपर्क करें</p>
 </div>
 
 </div>
@@ -676,26 +724,77 @@ PDF अपलोड करने के लिए Admin Login करें।
 
 <h3>Vikram Study Hub</h3>
 
+<br>
+
 <p>
 यह वेबसाइट विद्यार्थियों के लिए PDF Notes
 और Study Material उपलब्ध कराने के उद्देश्य से बनाई गई है।
+</p>
+
+<br>
+
+<p>
+हमारा उद्देश्य विद्यार्थियों को पढ़ाई की सामग्री
+आसानी से उपलब्ध कराना है।
 </p>
 
 </div>
 
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT WITH GMAIL -->
 
 <section id="contact" class="page">
 
-<h2 class="title">📞 Contact Us</h2>
+<h2 class="title">📩 Contact Us</h2>
 
 <div class="card">
 
-<h3>Vikram Study Hub</h3>
+<h3>📚 Vikram Study Hub</h3>
+
+<br>
 
 <p>All Subject Notes & PDF</p>
+
+<br>
+
+<p>📧 Email Address:</p>
+
+<h3 style="color:#1769c2;margin-top:10px;">
+www.chhibramau@gmail.com
+</h3>
+
+<br>
+
+<p>
+अगर आपको वेबसाइट, PDF या Study Material
+से संबंधित कोई समस्या है तो हमें ईमेल करें।
+</p>
+
+<br>
+
+<a
+href="https://mail.google.com/mail/?view=cm&fs=1&to=www.chhibramau@gmail.com"
+target="_blank"
+rel="noopener"
+class="contact-email">
+
+📩 Gmail से संपर्क करें
+
+</a>
+
+<br><br>
+
+<a
+href="mailto:www.chhibramau@gmail.com"
+class="contact-email"
+style="background:#138b50;">
+
+✉️ Email भेजें
+
+</a>
+
+<br><br>
 
 <p>आपकी पढ़ाई, हमारी प्राथमिकता।</p>
 
@@ -744,6 +843,8 @@ PDF अपलोड करने के लिए Admin Login करें।
 <h3>📚 Vikram Study Hub</h3>
 
 <p>All Subject Notes & PDF</p>
+
+<p>📧 www.chhibramau@gmail.com</p>
 
 <p>Made by Vikram</p>
 

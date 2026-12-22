@@ -80,7 +80,171 @@ footer h3{color:#fff;font-size:21px}footer a{color:#fff;margin:0 5px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
+<body><!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikram Study Hub | PDF Notes, NCERT & Online Quiz</title>
+<meta name="description" content="Vikram Study Hub पर Class 10th, Class 12th, NCERT, UP GK, Current Affairs, SSC, Railway और Police Exam Notes व PDF उपलब्ध हैं।">
+<meta name="author" content="Vikram">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#102a56">
+<link rel="canonical" href="https://vikram97gh-web.github.io/vikram-notebook-all-pdf/">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#102a56;--blue:#2364c5;--sky:#eaf2ff;--gold:#ffbf3f;--ink:#17243a;--muted:#64748b;--white:#fff;--line:#e4eaf3;--shadow:0 12px 32px #102a5612}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#f5f8fe;color:var(--ink);line-height:1.65}
+button,input,select{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+.topbar{background:var(--navy);color:#dce8ff;text-align:center;padding:7px 12px;font-size:12px;letter-spacing:.3px}
+header{background:linear-gradient(120deg,#102a56,#174b91 60%,#287bd1);color:#fff;padding:23px 16px 28px;position:relative;overflow:hidden}
+header:before,header:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:230px;height:230px;right:-60px;top:-130px}
+header:after{width:150px;height:150px;right:100px;top:-100px}
+.brand{max-width:1120px;margin:auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.logo{width:58px;height:58px;flex:0 0 58px;border-radius:18px;background:linear-gradient(145deg,#fff,#dceaff);display:grid;place-items:center;color:var(--navy);font-size:30px;box-shadow:0 8px 22px #061b3d55}
+.brand h1{font-size:clamp(23px,4vw,32px);line-height:1.2;font-weight:850;letter-spacing:.2px}
+.brand p{color:#dceaff;margin-top:5px;font-size:14px}
+.header-tag{margin-left:auto;border:1px solid #ffffff55;border-radius:30px;padding:7px 13px;font-size:12px;white-space:nowrap}
+nav{background:#fff;box-shadow:0 5px 18px #102a5610;position:sticky;top:0;z-index:50;display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:9px 10px}
+nav button{border:0;background:transparent;color:#34445f;padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:650;font-size:13px;transition:.2s}
+nav button:hover,nav button:focus{background:var(--sky);color:var(--blue)}
+.search-float{position:fixed;right:15px;bottom:18px;z-index:80;background:var(--gold);color:#2a2a2a;border:0;border-radius:30px;padding:12px 17px;font-weight:800;box-shadow:0 8px 22px #102a5633;cursor:pointer}
+.page{display:none;max-width:1120px;margin:auto;padding:22px 16px;min-height:58vh}
+.page.active{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hero{background:linear-gradient(120deg,#12356d,#236bc4 65%,#54a4ed);border-radius:24px;color:white;padding:clamp(28px,6vw,58px) 22px;text-align:left;position:relative;overflow:hidden;box-shadow:var(--shadow);margin:8px 0 28px}
+.hero:after{content:"📚";position:absolute;font-size:clamp(90px,17vw,170px);right:5%;bottom:-35px;opacity:.13;transform:rotate(-12deg)}
+.hero-inner{max-width:700px;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:#ffffff20;border:1px solid #ffffff45;padding:5px 11px;border-radius:30px;font-size:12px;margin-bottom:12px}
+.hero h2{font-size:clamp(28px,5vw,43px);line-height:1.2;margin-bottom:13px}
+.hero p{max-width:650px;color:#eaf3ff;margin-bottom:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;background:var(--blue);color:#fff;border:0;border-radius:10px;margin:4px;text-decoration:none;cursor:pointer;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 17px #164b9133}
+.btn.light{background:#fff;color:var(--navy)}.btn.gold{background:var(--gold);color:#2b2b2b}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}
+.section-head h2,.title{color:var(--navy);font-size:clamp(21px,3vw,27px);font-weight:850}
+.section-head p{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px 15px;box-shadow:var(--shadow);cursor:pointer;text-align:left;transition:.22s;min-width:0}
+.card:hover{transform:translateY(-5px);border-color:#b9d2f7;box-shadow:0 15px 30px #164b9118}
+.card-icon{width:48px;height:48px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:25px;margin-bottom:12px}
+.card h3{font-size:16px;color:var(--navy);margin-bottom:4px}.card p{font-size:13px;color:var(--muted)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{background:#fff;padding:19px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.feature strong{display:block;color:var(--navy);margin:6px 0}.feature span{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}.stat b{display:block;color:var(--blue);font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.title{text-align:center;margin:8px 0 22px}
+.search,.panel input,.panel select,.calculator input{width:100%;padding:13px 14px;margin:8px 0 12px;border:1px solid #d5deeb;border-radius:10px;font-size:16px;background:#fff;outline:none}
+.search:focus,.panel input:focus,.panel select:focus,.calculator input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2364c51a}
+.pdf-card,.panel,.calculator,.quiz-box,.policy-box{background:#fff;padding:20px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:13px 0}
+.pdf-card h3{overflow-wrap:anywhere;color:var(--navy);margin-bottom:5px}.pdf-card p{color:var(--muted);font-size:13px;margin-bottom:8px}
+.panel{max-width:650px;margin:18px auto}.panel h3{color:var(--navy);margin-bottom:12px}.panel label,.calculator label{display:block;margin-top:10px;font-weight:700;font-size:14px}
+.panel button{padding:10px 14px;border:0;border-radius:9px;background:var(--blue);color:#fff;margin:5px 5px 0 0;cursor:pointer;font-weight:650}
+.danger{background:#c62828!important}.secondary{background:#64748b!important}
+.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
+#adminStatus{background:#eef4ff;padding:11px;border-radius:9px;margin-top:12px;overflow-wrap:anywhere;font-size:13px}
+.calculate-btn,.reset-btn{width:100%;padding:13px;margin-top:10px;color:#fff;border:0;border-radius:9px;font-size:16px;cursor:pointer;font-weight:750}
+.calculate-btn{background:#138b50}.reset-btn{background:var(--blue)}
+#result{margin-top:16px;padding:14px;background:#e7f5ed;color:#126b3c;border-radius:9px;text-align:center;font-size:20px;font-weight:800}
+.quiz-option{display:block;width:100%;text-align:left;padding:13px;margin:9px 0;border:1px solid #d5deeb;border-radius:10px;background:#f8faff;cursor:pointer;font-size:15px}
+.quiz-option:disabled{cursor:default}.quiz-option.correct{background:#d9f5e3;border-color:#198754}.quiz-option.wrong{background:#ffe1e1;border-color:#dc3545}
+#quizFeedback{margin:14px 0;font-weight:700;min-height:24px}
+.policy-box h3{color:var(--navy);margin:18px 0 7px}.policy-box p,.policy-box li{margin:8px 0;line-height:1.75}.policy-box ul{padding-left:22px}
+.empty{background:#fff;border:1px dashed #b8c8df;padding:22px;border-radius:13px;text-align:center;color:var(--muted)}
+footer{background:var(--navy);color:#dce8ff;text-align:center;padding:30px 14px;margin-top:32px;line-height:2}
+footer h3{color:#fff;font-size:21px}footer a{color:#fff;margin:0 5px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.brand{gap:10px}.logo{width:48px;height:48px;flex-basis:48px;border-radius:14px;font-size:25px}.header-tag{display:none}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap;font-size:12px;padding:9px 10px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:15px 12px}.feature-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.hero{border-radius:18px}.hero:after{right:-15px;bottom:-15px}.page{padding:17px 12px}.pdf-card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
 <body>
+<div class="topbar">विद्यार्थियों के लिए Notes • PDF • Quiz • Exam Preparation</div>
+<header>
+ <div class="brand">
+  <div class="logo" aria-label="Vikram Study Hub logo">📚</div>
+  <div><h1>Vikram Study Hub</h1><p>All Subject Notes, PDF &amp; Online Study</p></div>
+  <div class="header-tag">LEARN • PRACTICE • SUCCEED</div>
+ </div>
+</header>
+<button class="search-float" onclick="openSearch()">🔍 PDF Search</button>
+<nav aria-label="मुख्य मेन्यू">
+<button onclick="showPage('home')">🏠 Home</button><button onclick="showPage('all')">📚 All PDF</button><button onclick="showPage('subjects')">📖 Subjects</button><button onclick="showPage('quiz')">🎯 GK Quiz</button><button onclick="showPage('calculator')">🧮 Calculator</button><button onclick="showPage('admin')">🔐 Admin</button><button onclick="showPage('about')">About</button><button onclick="showPage('contact')">Contact</button><button onclick="showPage('privacy')">Privacy</button><button onclick="showPage('disclaimer')">Disclaimer</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="hero-inner"><span class="eyebrow">आपकी पढ़ाई, आपकी सफलता</span><h2>पढ़ाई अब होगी और भी आसान!</h2><p>Class 10th, Class 12th, NCERT, UP GK, Current Affairs और प्रतियोगी परीक्षाओं के Notes व PDF एक ही जगह खोजें।</p><button class="btn gold" onclick="showPage('all')">सभी PDF देखें →</button><button class="btn light" onclick="showPage('quiz')">Daily GK Quiz खेलें</button></div></div>
+ <div class="section-head"><div><h2>📚 पढ़ाई के नए सेक्शन</h2><p>अपनी जरूरत के अनुसार सेक्शन चुनें</p></div></div>
+ <div class="cards" id="homeStudyCards"></div>
+ <div class="section-head"><div><h2>✨ हमारी सुविधाएँ</h2><p>Study material और practice tools</p></div></div>
+ <div class="feature-grid">
+  <div class="feature">🔎<strong>आसान PDF Search</strong><span>नाम या विषय लिखकर Notes खोजें।</span></div>
+  <div class="feature">📥<strong>PDF Open & Download</strong><span>उपलब्ध PDF पढ़ें और डाउनलोड करें।</span></div>
+  <div class="feature">🎯<strong>Daily GK Quiz</strong><span>सामान्य ज्ञान के सवालों से अभ्यास करें।</span></div>
+  <div class="feature">🧮<strong>Percentage Calculator</strong><span>अपने अंकों का प्रतिशत निकालें।</span></div>
+  <div class="feature">📱<strong>Mobile Friendly</strong><span>मोबाइल और कंप्यूटर दोनों पर उपयोग करें।</span></div>
+  <div class="feature">🔐<strong>Admin PDF Upload</strong><span>Admin Panel से नई PDF जोड़ें।</span></div>
+ </div>
+ <div class="stats"><div class="stat"><b id="visitorCount">0</b><span>इस ब्राउज़र के Visits</span></div><div class="stat"><b id="homePdfCount">—</b><span>उपलब्ध PDF</span></div><div class="stat"><b>10+</b><span>Study Sections</span></div></div>
+</section>
+<section id="all" class="page">
+ <h2 class="title">📚 All PDF Notes</h2><input id="search" class="search" placeholder="PDF का नाम या विषय खोजें..." autocomplete="off">
+ <p id="status" style="text-align:center;padding:10px;color:#64748b">PDF लोड हो रही हैं...</p><div id="pdfList"></div>
+</section>
+<section id="subjects" class="page"><h2 class="title">📖 सभी Study Sections</h2><div class="cards" id="subjectCards"></div></section>
+<section id="quiz" class="page">
+ <h2 class="title">🎯 Daily GK Quiz</h2><div class="quiz-box">
+ <p id="quizProgress">Quiz शुरू करने के लिए बटन दबाएँ।</p><h3 id="quizQuestion" style="color:#102a56;margin:15px 0">क्या आप तैयार हैं?</h3>
+ <div id="quizOptions"></div><p id="quizFeedback"></p><button class="btn" id="quizNext" onclick="nextQuestion()" style="display:none">अगला सवाल</button><button class="btn" id="quizStart" onclick="startQuiz()">Quiz शुरू करें</button></div>
+</section>
+<section id="calculator" class="page"><h2 class="title">🧮 Percentage Calculator</h2><div class="calculator">
+ <h3 style="text-align:center;color:#102a56">अपना प्रतिशत निकालें</h3><label>प्राप्त अंक</label><input type="number" id="obtained" min="0" placeholder="जैसे 450"><label>कुल अंक</label><input type="number" id="total" min="1" placeholder="जैसे 500">
+ <button class="calculate-btn" onclick="calculatePercentage()">प्रतिशत निकालें</button><button class="reset-btn" onclick="resetCalculator()">दोबारा भरें</button><div id="result">आपका प्रतिशत यहाँ आएगा</div>
+ </div></section>
+<section id="admin" class="page">
+ <h2 class="title">🔐 Admin Panel</h2><div class="panel" id="loginPanel"><h3>Admin Login</h3>
+ <label>ईमेल</label><input id="adminEmail" type="email" placeholder="अपना ईमेल लिखें"><label>पासवर्ड</label><input id="adminPassword" type="password" placeholder="पासवर्ड">
+ <button onclick="adminLogin()">लॉगिन</button><button onclick="forgotPassword()" class="secondary">पासवर्ड भूल गए?</button><button onclick="adminSignUp()" class="secondary">पहली बार अकाउंट बनाएँ</button><button onclick="adminLogout()" class="danger">लॉगआउट</button>
+ <p id="adminStatus">PDF अपलोड करने के लिए Admin Login करें।</p><p class="hint">अपना पासवर्ड किसी के साथ साझा न करें। सार्वजनिक वेबसाइट पर Signup खुला रखने के बजाय Supabase Auth में नए user registration को नियंत्रित करें।</p></div>
+ <div class="panel" id="resetPanel" style="display:none"><h3>🔑 नया पासवर्ड बनाएँ</h3><label>नया पासवर्ड</label><input id="newPassword" type="password" placeholder="कम से कम 8 अक्षर"><label>नया पासवर्ड दोबारा लिखें</label><input id="confirmPassword" type="password" placeholder="पासवर्ड की पुष्टि करें"><button onclick="updatePassword()">पासवर्ड बदलें</button></div>
+ <div class="panel" id="uploadPanel" style="display:none"><h3>📤 नई PDF अपलोड करें</h3><label>PDF का नाम</label><input id="pdfTitle" type="text" placeholder="जैसे Biology Chapter 1"><label>विषय / सेक्शन चुनें</label>
+ <select id="pdfCategory"><option>Class 10th</option><option>Class 12th</option><option>NCERT Books</option><option>UP GK</option><option>Current Affairs</option><option>SSC Notes</option><option>Railway Notes</option><option>Police Exam Notes</option><option>Previous Year Papers</option><option>Economics</option><option>Biology</option><option>Reasoning</option><option>Physics</option><option>Mathematics</option><option>Geography</option><option>Static GK</option><option>Chemistry</option><option>History</option><option>Other</option></select>
+ <label>PDF फाइल चुनें</label><input id="pdfFile" type="file" accept=".pdf,application/pdf"><button onclick="uploadPDF()">PDF अपलोड करें</button><p class="hint">अधिकतम 20 MB की PDF अपलोड करें। केवल वही सामग्री अपलोड करें जिसे साझा करने का अधिकार आपके पास है।</p></div>
+</section>
+<section id="about" class="page"><h2 class="title">ℹ️ About Us</h2><div class="policy-box"><h2>Vikram Study Hub के बारे में</h2><p>Vikram Study Hub विद्यार्थियों को पढ़ाई में सहायता देने के उद्देश्य से बनाया गया एक शैक्षणिक प्लेटफॉर्म है। यहाँ विषयवार अध्ययन-सामग्री, PDF नोट्स के लिंक, सामान्य ज्ञान क्विज और प्रतिशत कैलकुलेटर उपलब्ध कराए जाते हैं।</p><p>हम सामग्री को उपयोगी और व्यवस्थित रखने का प्रयास करते हैं। किसी सामग्री में त्रुटि या कॉपीराइट संबंधी समस्या दिखे तो कृपया Contact Us के माध्यम से सूचित करें।</p></div></section>
+<section id="contact" class="page"><h2 class="title">📩 Contact Us</h2><div class="policy-box"><h3>Vikram Study Hub</h3><p>वेबसाइट, PDF, सुधार, सुझाव या कॉपीराइट संबंधी अनुरोध के लिए ईमेल करें:</p><p><strong>Email:</strong> www.chhibramau@gmail.com</p><a href="mailto:www.chhibramau@gmail.com" class="btn">📩 ईमेल भेजें</a></div></section>
+<section id="privacy" class="page"><h2 class="title">Privacy Policy</h2><div class="policy-box"><p><strong>Last updated:</strong> 21 December 2026</p><p>Vikram Study Hub पर आने वाले आगंतुकों की गोपनीयता हमारे लिए महत्वपूर्ण है।</p><h3>1. जानकारी</h3><p>हम सामान्य रूप से आपका नाम, पता या फोन नंबर नहीं मांगते। ईमेल से संपर्क करने पर संदेश में दी गई जानकारी का उपयोग जवाब देने के लिए किया जा सकता है।</p><h3>2. Cookies और विज्ञापन</h3><p>यदि भविष्य में विज्ञापन सेवाएँ इस्तेमाल होती हैं, तो वे cookies या समान तकनीकों का उपयोग कर सकती हैं। उनकी नीतियाँ संबंधित सेवा प्रदाता की वेबसाइट पर देखें।</p><h3>3. तृतीय-पक्ष सेवाएँ</h3><p>वेबसाइट PDF फ़ाइलें दिखाने के लिए GitHub और Supabase जैसी सेवाओं का उपयोग कर सकती है।</p><h3>4. सुरक्षा</h3><p>हम उपलब्ध तकनीकी उपायों का उपयोग करते हैं, लेकिन इंटरनेट पर पूर्ण सुरक्षा की गारंटी नहीं दी जा सकती।</p><h3>5. संपर्क</h3><p>www.chhibramau@gmail.com</p></div></section>
+<section id="disclaimer" class="page"><h2 class="title">Disclaimer</h2><div class="policy-box"><p>Vikram Study Hub पर उपलब्ध जानकारी और अध्ययन-सामग्री सामान्य शैक्षणिक सहायता के उद्देश्य से दी जाती है। हम सामग्री को सही और उपयोगी रखने का प्रयास करते हैं, लेकिन उसकी पूर्णता, सटीकता या नवीनता की गारंटी नहीं देते।</p><h3>शैक्षणिक सामग्री</h3><p>परीक्षा, पाठ्यक्रम और आधिकारिक जानकारी के लिए संबंधित बोर्ड, संस्था या सरकारी वेबसाइट के नवीनतम निर्देश भी देखें।</p><h3>PDF और बाहरी लिंक</h3><p>कुछ PDF या लिंक तृतीय-पक्ष सेवाओं पर हो सकते हैं।</p><h3>कॉपीराइट</h3><p>सामग्री के अधिकार संबंधित अधिकारधारक के पास रहते हैं। कॉपीराइट संबंधी अनुरोध के लिए ईमेल करें।</p><h3>संपर्क</h3><p>www.chhibramau@gmail.com</p></div></section>
+</main>
+<footer><h3>📚 Vikram Study Hub</h3><p>All Subject Notes, PDF &amp; Online Study</p><p>📧 www.chhibramau@gmail.com</p><p><a href="#" onclick="showPage('about');return false">About Us</a> | <a href="#" onclick="showPage('contact');return false">Contact Us</a> | <a href="#" onclick="showPage('privacy');return false">Privacy Policy</a> | <a href="#" onclick="showPage('disclaimer');return false">Disclaimer</a></p><p>Made by Vikram</p><p>© 2026 Vikram Study Hub</p></footer>
+<script>
+/* Browser में केवल Supabase publishable/anon key रखें; service_role/secret key कभी न रखें। */
+const username="vikram97gh-web",repo="vikram-notebook-all-pdf";
+const SUPABASE_URL="https://mvliptntlecavljzjjqm.supabase.co";
+const SUPABASE_KEY="sb_publishable_MbbIfjUxzsJw-pHFJDS4og_UK8eSeGR";
+const BUCKET="pdf-files",SITE_URL="https://vikram97gh-web.github.io/vikram-notebook-all-pdf/";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let adminSession=null,allPDFs=[],quizIndex=0,quizScore=0,answered=false;
+
+const studySections=[
+ {name:"Class 10th",icon:"🎓",desc:"कक्षा 10वीं के Notes और PDF",terms:["class 10","class10","10th","दसवीं"]},
+ {name:"Class 12th",icon:"🎒",desc:"कक्षा 12वीं के Notes और PDF",terms:["class 12","class12","12th","बारहवीं"]},
+ {name:"NCERT Books",icon:"📘",desc:"NCERT पुस्तकें और अध्ययन सामग्री",terms:["ncert"]},
+ {name:"UP GK",icon:"🏛️",desc:"उत्तर प्रदेश सामान्य ज्ञान",terms:["up gk","up-gk","uttar pradesh"]},
+ {name:"Current Affairs",icon:"📰",desc:"महत्वपूर्ण समसामयिक घटनाएँ",terms:["current affair","current affairs","करेंट अफेयर"]},
+ {name:"SSC Notes",icon:"📝",desc:"SSC परीक्षा की तैयारी",terms:["ssc"]},
+ {name:"Railway Notes",icon:"🚆",desc:"रेलवे परीक्षा के Notes",terms:["railway","rrb"]},
+ {name:"Police Exam Notes",icon:"👮",desc:"Police भर्ती परीक्षा सामग्री",terms:["police","constable","दरोगा"]},
+ {name:"Daily GK Quiz",icon:"🎯",desc:"रोजाना सामान्य ज्ञान अभ्यास",page:"quiz"},
+ {name:"Previous Year Papers",icon:"📄",desc:"पिछले वर्षों के प्रश्नपत्र",terms:["previous year","pyq","solved paper","question paper"]}
+];
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(name);if(
 <div class="topbar">विद्यार्थियों के लिए Notes • PDF • Quiz • Exam Preparation</div>
 <header>
  <div class="brand">
